@@ -50,6 +50,17 @@ BOOKS = [
 @app.get("/books")
 async def get_books():
     return BOOKS
+
+@app.get("/books/{book_id}")
+async def read_book(book_id: int):
+    for book in BOOKS:
+        if book.id == book_id:
+            return book
+
+@app.get("/books/")
+async def read_book_by_rating(book_rating: int):
+    books = [book for book in BOOKS if book.rating == book_rating]
+    return books
 @app.post("/create_book")
 async def create_books(book_request: BookRequest):
     new_book = Book(**book_request.model_dump())
